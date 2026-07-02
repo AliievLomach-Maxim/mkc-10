@@ -1,10 +1,4 @@
 import { Route, Routes } from 'react-router-dom'
-// import HomePage from '../../pages/HomePage/HomePage'
-// import ProfilePage from '../../pages/ProfilePage/ProfilePage'
-// import NotFoundPage from '../../pages/NotFoundPage/NotFoundPage'
-// import ArticlesPage from '../../pages/ArticlesPage/ArticlesPage'
-// import ArticlesDetailsPage from '../../pages/ArticlesDetailsPage/ArticlesDetailsPage'
-// import HomeLayout from '../../layouts/HomeLayout/HomeLayout'
 import { lazy, Suspense } from 'react'
 
 const HomePage = lazy(() => import('../../pages/HomePage/HomePage'))
@@ -15,6 +9,7 @@ const ArticlesPage = lazy(() => import('../../pages/ArticlesPage/ArticlesPage'))
 const ArticlesDetailsPage = lazy(
   () => import('../../pages/ArticlesDetailsPage/ArticlesDetailsPage'),
 )
+const TodoPage = lazy(() => import('../../pages/TodoPage/TodoPage'))
 
 const App = () => {
   return (
@@ -29,6 +24,7 @@ const App = () => {
               <Route path='children-0' element={<div>children-0-details</div>} />
               <Route path='children-1' element={<div>children-1-details</div>} />
             </Route>
+            <Route path='/todo' element={<TodoPage />} />
           </Route>
           <Route path='*' element={<NotFoundPage />} />
         </Routes>
