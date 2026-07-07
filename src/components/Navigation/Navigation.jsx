@@ -14,6 +14,11 @@ const Navigation = () => {
           </NavLink>
         </li>
         <li>
+          <NavLink to='/tasks' className={getActiveClassnames}>
+            Tasks
+          </NavLink>
+        </li>
+        <li>
           <NavLink to='/todo' className={getActiveClassnames}>
             Todos
           </NavLink>

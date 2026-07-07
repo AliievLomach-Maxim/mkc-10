@@ -1,10 +1,12 @@
 import { Route, Routes } from 'react-router-dom'
 import { lazy, Suspense } from 'react'
+import TaskDetailsPage from '../../pages/TaskDetailsPage/TaskDetailsPage'
 
 const HomePage = lazy(() => import('../../pages/HomePage/HomePage'))
 const HomeLayout = lazy(() => import('../../layouts/HomeLayout/HomeLayout'))
 const ProfilePage = lazy(() => import('../../pages/ProfilePage/ProfilePage'))
 const NotFoundPage = lazy(() => import('../../pages/NotFoundPage/NotFoundPage'))
+const TasksPage = lazy(() => import('../../pages/TasksPage/TasksPage'))
 const ArticlesPage = lazy(() => import('../../pages/ArticlesPage/ArticlesPage'))
 const ArticlesDetailsPage = lazy(
   () => import('../../pages/ArticlesDetailsPage/ArticlesDetailsPage'),
@@ -19,6 +21,8 @@ const App = () => {
           <Route path='/' element={<HomeLayout />}>
             <Route path='/' element={<HomePage />} />
             <Route path='/profile' element={<ProfilePage />} />
+            <Route path='/tasks' element={<TasksPage />} />
+            <Route path='/tasks/:id' element={<TaskDetailsPage />} />
             <Route path='/articles' element={<ArticlesPage />} />
             <Route path='/articles/:articleId' element={<ArticlesDetailsPage />}>
               <Route path='children-0' element={<div>children-0-details</div>} />
