@@ -1,12 +1,14 @@
 import { useEffect } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { getAllTasksThunk } from '../../store/task/taskOps'
-import { Link } from 'react-router-dom'
+import { selectIsErrorTasks, selectIsLoadingTasks } from '../../store/task/taskSlice'
+import TaskList from '../../components/TaskList/TaskList'
+import TaskFilter from '../../components/TaskFilter/TaskFilter'
 
 const TasksPage = () => {
-  const tasks = useSelector((state) => state.tasks.items)
-  const isLoading = useSelector((state) => state.tasks.isLoading)
-  const error = useSelector((state) => state.tasks.isError)
+  const isLoading = useSelector(selectIsLoadingTasks)
+  const error = useSelector(selectIsErrorTasks)
+  // const { isError: error, isLoading, tasks } = useSelector((state) => state.task)
 
   const dispatch = useDispatch()
 
@@ -18,16 +20,8 @@ const TasksPage = () => {
     <div>
       {isLoading && <h1>Loading..</h1>}
       {error && <h1>Oops..</h1>}
-
-      {tasks.length > 0 && (
-        <ul>
-          {tasks.map((task) => (
-            <li key={task.id}>
-              <Link to={`/tasks/${task.id}`}>{task.text}</Link>
-            </li>
-          ))}
-        </ul>
-      )}
+      <TaskFilter />
+      <TaskList />
     </div>
   )
 }
